@@ -1,0 +1,17 @@
+name: TrimsSMP
+version: 1.0.0
+main: eu.codexe.trimssmp.TrimsSMP
+api-version: '26.3'
+description: Random armor trims with abilities, rarities and kill-based armor progression.
+commands:
+  trims:
+    description: Open the TrimsSMP menu or use admin subcommands.
+    usage: /trims [inspect|set|reroll|reload|reset|give]
+    aliases: [trim]
+permissions:
+  trimssmp.use:
+    description: Open your own trim menu and use your ability.
+    default: true
+  trimssmp.admin:
+    description: Use all admin subcommands.
+    default: op

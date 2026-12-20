@@ -1,0 +1,91 @@
+# TrimsSMP configuration
+
+messages:
+  prefix: "&6[Trims] &r"
+  assigned: "&aYou received the &e%trim% &atrim (&f%rarity%&a)!"
+  no-permission: "&cYou don't have permission to do that."
+  player-not-found: "&cPlayer not found or offline."
+  unknown-trim: "&cUnknown trim. Valid: %list%"
+  unknown-item: "&cUnknown item. Valid: netherite, diamond, iron, gold, chainmail, leather"
+  set-ok: "&aSet &e%player%&a's trim to &e%trim%&a."
+  reroll-ok: "&aRerolled &e%player%&a's trim to &e%trim%&a."
+  reset-ok: "&aReset &e%player%&a's trim data and kills."
+  reload-ok: "&aTrimsSMP configuration reloaded."
+  give-ok: "&aGave &e%player%&a a &e%item%&a."
+  ability-cooldown: "&cAbility on cooldown for &f%time%s&c."
+  ability-used: "&a%trim% ability activated!"
+  kill-progress: "&7Kills: &f%kills% &8| &7Next milestone: &f%next%"
+  upgraded: "&6Your armor has been upgraded to &f%tier%&6!"
+  inspect-header: "&6--- Trim info: %player% ---"
+  inspect-line: "&7Trim: &e%trim% &8| &7Rarity: &f%rarity% &8| &7Kills: &f%kills%"
+
+sounds:
+  assign: ENTITY_PLAYER_LEVELUP
+  ability: BLOCK_BEACON_ACTIVATE
+  upgrade: ITEM_ARMOR_EQUIP_NETHERITE
+  cooldown: BLOCK_NOTE_BLOCK_BASS
+
+# Tier boundaries by kills. Armor material is chosen from the highest tier reached.
+progression:
+  tiers:
+    - kills: 0
+      material: LEATHER
+      protection: 1
+      unbreaking: 1
+    - kills: 3
+      material: CHAINMAIL
+      protection: 2
+      unbreaking: 2
+    - kills: 6
+      material: IRON
+      protection: 2
+      unbreaking: 2
+    - kills: 9
+      material: DIAMOND
+      protection: 3
+      unbreaking: 3
+    - kills: 12
+      material: NETHERITE
+      protection: 4
+      unbreaking: 3
+  kill-cooldown-seconds: 30   # same victim cannot count again within this window
+  ignore-same-ip: false
+
+rarities:
+  COMMON:
+    weight: 50
+    color: "&f"
+  UNCOMMON:
+    weight: 30
+    color: "&a"
+  RARE:
+    weight: 15
+    color: "&9"
+  LEGENDARY:
+    weight: 5
+    color: "&6"
+
+# Each trim: rarity, cooldown (seconds), strength value used by its ability
+trims:
+  SENTRY:  { rarity: COMMON,    cooldown: 25, strength: 1.0 }
+  DUNE:    { rarity: COMMON,    cooldown: 30, strength: 1.0 }
+  COAST:   { rarity: COMMON,    cooldown: 25, strength: 1.0 }
+  WILD:    { rarity: COMMON,    cooldown: 30, strength: 1.0 }
+  WARD:    { rarity: UNCOMMON,  cooldown: 35, strength: 1.0 }
+  EYE:     { rarity: UNCOMMON,  cooldown: 40, strength: 1.0 }
+  VEX:     { rarity: UNCOMMON,  cooldown: 35, strength: 1.0 }
+  TIDE:    { rarity: UNCOMMON,  cooldown: 30, strength: 1.0 }
+  SNOUT:   { rarity: UNCOMMON,  cooldown: 30, strength: 1.0 }
+  RIB:     { rarity: UNCOMMON,  cooldown: 35, strength: 1.0 }
+  SPIRE:   { rarity: RARE,      cooldown: 45, strength: 1.0 }
+  WAYFINDER: { rarity: RARE,    cooldown: 50, strength: 1.0 }
+  SHAPER:  { rarity: RARE,      cooldown: 45, strength: 1.0 }
+  SILENCE: { rarity: RARE,      cooldown: 40, strength: 1.0 }
+  RAISER:  { rarity: RARE,      cooldown: 45, strength: 1.0 }
+  HOST:    { rarity: LEGENDARY, cooldown: 90, strength: 1.0 }
+  FLOW:    { rarity: LEGENDARY, cooldown: 75, strength: 1.0 }
+  BOLT:    { rarity: LEGENDARY, cooldown: 80, strength: 1.0 }
+
+# Strength formula: DUNE/SNOUT/EYE use "strength" as a multiplier of their base effect.
+# Abilities are triggered by Shift + Right-click while holding nothing special.
+ability-trigger: SHIFT_RIGHT_CLICK
